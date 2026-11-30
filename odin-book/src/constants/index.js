@@ -1,0 +1,2 @@
+export const supabaseUrl = 'https://pucckloutxmknnzuqomh.supabase.co';
+export const supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB1Y2NrbG91dHhta25uenVxb21oIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwOTk5MzEsImV4cCI6MjExMDY3NTkzMX0.TeQEoXx-rLkNiwpZWvTM_4JPUCc4o6gOPzW2aQVms8A';
