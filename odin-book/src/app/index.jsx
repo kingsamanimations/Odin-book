@@ -1,8 +1,8 @@
-import { View, Text } from 'react-native'
+import { View, Text, Loading } from 'react-native'
 import React from 'react'
 import { useRouter } from 'expo-router'
 import ScreenWrapper from '../components/ScreenWrapper';
-import ( hp, wp ) from '../helpers/common'
+import { hp, wp } from '../helpers/common'
 
 const index = () => {
     const router = useRouter();

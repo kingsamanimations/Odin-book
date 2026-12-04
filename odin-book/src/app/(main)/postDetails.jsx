@@ -1,4 +1,5 @@
-import { ActivityIndicator, StyleSheet, View, Text } from 'react-native'
+
+import { ActivityIndicator, StyleSheet, View, Text, Alert, Image, Pressable, ScrollView, TouchableOpacity, View } from 'react-native'
 import react, { useEffect, useState } from 'react'
 import { useLocalSearchParams } from 'expo-router'
 import { fetchPostDetails } from '../../services/postService';

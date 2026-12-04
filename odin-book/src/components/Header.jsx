@@ -4,14 +4,14 @@ import { userRouter } from 'expo-router'
 import BackButton from './BackButton';
 import { theme } from '../constants/theme';
 
-const Header = ({title, showBackButton = true, mb=10}) => {
+const Header = ({title, showBackButton = true , mb=10}) => {
     const router = useRouter();
     return (
         <View style={[styles.container, {marginBottom: mb}]}>
             {
                 showBackButton && (
                     <View style={styles.BackButton}>
-                        <BackButton router-{router} />
+                        <BackButton router={router} />
                     </View>
                 )
             }

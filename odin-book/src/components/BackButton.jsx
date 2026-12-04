@@ -1,14 +1,14 @@
 import { Pressable, StyleSheet, View, Text } from 'react-native'
 import react from 'react'
 import { stack } from 'expo-router'
-import Icon from '../assets/icons'
+import icons from '../assets/index'
 import { theme } from '../constants/theme'
 
 const BackButton = ({size = 26}) => {
     const router = useRouter();
     return (
         <Pressable onPress={() => router.back()} style={styles.button}>
-            <Icon name="arrowLeft" strokeWidth={2.5} size={size} color={theme.colors.text} />
+            <icons name="arrowLeft" strokeWidth={2.5} size={size} color={theme.colors.text} />
         </Pressable>
     )
 }

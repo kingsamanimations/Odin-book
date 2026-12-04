@@ -1,8 +1,8 @@
-import { View, Text } from 'react-native'
+import { ActivityIndicator, StyleSheet, View, Text, Alert, Image, Pressable, ScrollView, TouchableOpacity, View } from 'react-native'
 import React from 'react'
 import { useRouter } from 'expo-router'
 import ScreenWrapper from '../components/ScreenWrapper';
-import ( hp, wp ) from '../helpers/common'
+import { hp, wp } from '../helpers/common'
 import { theme } from '../../constants/theme'
 import Icon from '../../assets/icons'
 import icons from '../../assets/Home'

@@ -1,4 +1,4 @@
-import { ActivityIndicator, StyleSheet, View, Text } from 'react-native'
+import { ActivityIndicator, StyleSheet, View, Text, Alert, Image, Pressable, ScrollView, TouchableOpacity, View } from 'react-native'
 import react from 'react'
 import {theme} from '../constants/theme'
 import {hp } from '../helpers/common'
@@ -47,7 +47,7 @@ const CommentItem = ({item, canDelete = false, onDelete = () => {}, highlight = 
                     {
                         canDelete && (
                             <TouchableOpacity onPress={handleDelete}>
-                                <Icon name="delete" size={20} color={theme.colors.rose} />
+                                <icons name="delete" size={20} color={theme.colors.rose} />
                             </TouchableOpacity>
                         )
                     }

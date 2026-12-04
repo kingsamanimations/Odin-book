@@ -1,13 +1,13 @@
-import { Pressable, StyleSheet, View, Text } from 'react-native'
+import { Pressable, StyleSheet, View, Text, Input, ScreenWrapper, StatusBar, Button } from 'react-native'
 import react from 'react'
 import icons from '../icons/index'
 import ScreenWrapper from '../components/ScreenWrapper'
 import { theme } from '../constants/theme'
-import Icon from '../assets/icons'
-import ( StatusBar ) from 'expo-status-bar'
+import Icon from '../assets/Home'
+import { StatusBar } from 'expo-status-bar'
 import BackButton from '../components/BackButton'
 import { useRouter } from 'expo-router'
-import ( hp, wp ) from '../helpers/common'
+import { hp, wp } from '../helpers/common'
 import Input from '../components/Input'
 
 const signup = () => {
@@ -63,18 +63,18 @@ const signup = () => {
                 <View style={styles.form}>
                     <Text style={{fontSize: hp(1.5), color: theme.colors.text}}>Please fill in the details to create a account</Text>
                     <Input 
-                        icon={<Icon name="user" size={26} strokeWidth={1.6} />} 
+                        icon={<icons name="user" size={26} strokeWidth={1.6} />} 
                         placeholder='Enter your name'
                         onChangeText={value=> nameRef.current = value}
                     />
                     <Input 
-                        icon={<Icon name="mail" size={26} strokeWidth={1.6} />} 
+                        icon={<icons name="mail" size={26} strokeWidth={1.6} />} 
                         placeholder='Enter your email'
                         onChangeText={value=> emailRef.current = value}
                     />
 
                     <Input 
-                        icon={<Icon name="lock" size={26} strokeWidth={1.6} />} 
+                        icon={<icons name="lock" size={26} strokeWidth={1.6} />} 
                         placeholder='Enter your password'
                         onChangeText={value=> passwordRef.current = value}
                     />

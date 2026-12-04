@@ -1,4 +1,4 @@
-import { Stylesheet, Text, View } from 'react-native'
+import { ActivityIndicator, StyleSheet, View, Text, Alert, Image, Pressable, ScrollView, TouchableOpacity, View } from 'react-native'
 import React from 'react'
 import { theme } from '../consants/theme'
 import { hp, wp } from '../helpers/common'
@@ -121,13 +121,13 @@ const PostCard = ({item,currentUser, router,hasShadow = true, showMoreIcon = tru
                     </View>
                 </View>
                 <TouchableOpacity onPress={openPostDetails}>
-                    <Icon name="threeDotsHorizontal" size={hp(3.4)} strokeWidth={3} color={theme.colors.text} />
+                    <icons name="threeDotsHorizontal" size={hp(3.4)} strokeWidth={3} color={theme.colors.text} />
                 </TouchableOpacity>
             </View>
             {
                 showMoreIcon && (
                     <TouchableOpacity onPress={openPostDetails}>
-                        <Icon name="threeDotsHorizontal" size={hp(3.4)} strokeWidth={3} color={theme.colors.text} />
+                        <icons name="threeDotsHorizontal" size={hp(3.4)} strokeWidth={3} color={theme.colors.text} />
                     </TouchableOpacity>
                 )
             }
@@ -136,10 +136,10 @@ const PostCard = ({item,currentUser, router,hasShadow = true, showMoreIcon = tru
                 showDelete && currentUser.id == item?.userId && (
                     <View style={styles.actions}>
                         <TouchableOpacity onPress={() => onEdit}>
-                            <Icon name="edit" size={hp(2.4)} strokeWidth={3} color={theme.colors.text} />
+                            <icons name="edit" size={hp(2.4)} strokeWidth={3} color={theme.colors.text} />
                         </TouchableOpacity>
                         <TouchableOpacity onPress={handlePostDelete}>
-                            <Icon name="delete" size={hp(2.4)} strokeWidth={3} color={theme.colors.text} />
+                            <icons name="delete" size={hp(2.4)} strokeWidth={3} color={theme.colors.text} />
                         </TouchableOpacity>
                     </View>
                 )
@@ -187,7 +187,7 @@ const PostCard = ({item,currentUser, router,hasShadow = true, showMoreIcon = tru
                 <View style={styles.footerButton}>
                     <View style={styles.footerButton}>
                         <TouchableOpacity onPress={onLike} />
-                            <Icon name="heart" size={24} fill={liked? theme.colors.rose: 'transparent'} color={theme.colors.textLight} />
+                            <icons name="heart" size={24} fill={liked? theme.colors.rose: 'transparent'} color={theme.colors.textLight} />
                         <Text style={styles.count}>
                             {
                                 likes?.length
@@ -198,7 +198,7 @@ const PostCard = ({item,currentUser, router,hasShadow = true, showMoreIcon = tru
                 <View style={styles.footerButton}>
                     <View style={styles.footerButton}>
                         <TouchableOpacity onPress={openPostDetails}>
-                            <Icon name="comment" size={24} color={theme.colors.textLight} />                            
+                            <icons name="comment" size={24} color={theme.colors.textLight} />                            
                         </TouchableOpacity>
                         <Text style={styles.count}>
                             {
@@ -213,7 +213,7 @@ const PostCard = ({item,currentUser, router,hasShadow = true, showMoreIcon = tru
                             <Loading size="small" />
                         ): (
                             <TouchableOpacity onPress={onShare}>
-                                <Icon name="share" size={24} color={theme.colors.textLight} />
+                                <icons name="share" size={24} color={theme.colors.textLight} />
                             </TouchableOpacity>
                         )
                     }

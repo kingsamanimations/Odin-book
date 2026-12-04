@@ -1,4 +1,4 @@
-import { StyleSheet, View, Text } from 'react-native'
+import { ActivityIndicator, StyleSheet, View, Text, Alert, Image, Pressable, ScrollView, TouchableOpacity, View } from 'react-native'
 import React from 'react'
 import { useRouter } from 'expo-router'
 import { useAuth } from '../../contexts/AuthContext'
@@ -90,7 +90,7 @@ const UserHeader = {{user, router}} => {
             <View>
                 <Header title="Profile" showBackButton={true}/>
                 <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
-                    <Icon name="logout" color={theme.colors.rose} />
+                    <icons name="logout" color={theme.colors.rose} />
                 </TouchableOpacity>
             </View>
 
@@ -103,7 +103,7 @@ const UserHeader = {{user, router}} => {
                             rounded={theme.radius.xxl*1.4}
                         />
                         <Pressable style={styles.editIcon} onPress={() => router.push('editProfile')}>
-                            <Icon name="edit" strokeWidth={2.5} size={20} />
+                            <icons name="edit" strokeWidth={2.5} size={20} />
                         </Pressable>
                     </View>
 
@@ -116,7 +116,7 @@ const UserHeader = {{user, router}} => {
                     {/* Email, phone, bio */}
                     <View style={{gap: 10}}>
                         <View style={styles.info}>
-                            <Icon name="mail" size={20} color={theme.colors.textLight} />
+                            <icons name="mail" size={20} color={theme.colors.textLight} />
                             <Text style={styles.infoText}>
                                 {user && user.email}
                             </Text>
@@ -124,7 +124,7 @@ const UserHeader = {{user, router}} => {
                         {
                             user & user.phoneNumber && (
                                 <View style={styles.info}>
-                                    <Icon name="call" size={20} color={theme.colors.textLight} />
+                                    <icons name="call" size={20} color={theme.colors.textLight} />
                                     <Text style={styles.infoText}>
                                         {user && user.phoneNumber}
                                     </Text>

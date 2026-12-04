@@ -1,7 +1,7 @@
-import { View, Text } from 'react-native'
+import { ActivityIndicator, StyleSheet, Stack, Screen, AuthProvider, MainLayout, View, Text, Alert, Image, Pressable, ScrollView, TouchableOpacity, View } from 'react-native'
 import react from 'react'
 import { stack } from 'expo-router'
-import ( hp, wp ) from '../helpers/common'
+import { hp, wp } from '../helpers/common'
 import { supabase } from '../lib/supabase'
 import { getUserData } from '../services/userService'
 
@@ -44,7 +44,7 @@ const MainLayout = () => {
         if (res.success) setUserData({...res.data, email});
     }
     return (
-        <stack screenOptions={{
+        <Stack screenOptions={{
             headerShown: false
         }}
         >
@@ -54,7 +54,7 @@ const MainLayout = () => {
                     presentation: 'modal'
                 }}
             />
-        </stack>
+        </Stack>
     )
 }
 

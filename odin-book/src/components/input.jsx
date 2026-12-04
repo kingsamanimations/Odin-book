@@ -1,4 +1,4 @@
-import { View, Text } from 'react-native'
+import { View, TextInput } from 'react-native'
 import react from 'react'
 import { stack } from 'expo-router'
 import { hp, wp } from '../helpers/common'

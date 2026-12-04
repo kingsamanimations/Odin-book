@@ -1,4 +1,4 @@
-import { StyleSheet, View, Text, Alert, Image, Pressable, ScrollView, TouchableOpacity, View } from 'react-native'
+import { ActivityIndicator, StyleSheet, View, Text, Alert, Image, Pressable, ScrollView, TouchableOpacity, View } from 'react-native'
 import react from 'react'
 import ScreenWrapper from '../../components/ScreenWrapper'
 import Header from '../../components/Header'
@@ -13,7 +13,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { supabaseUrl } from '../constants';
 import Button from '../../components/Button'
 import {Video} from 'expo-av';
-import ( createOrUpdatePost ) from '../../services/postService'
+import { createOrUpdatePost } from '../../services/postService'
 
 const post = useLocalSearchParams();
 
@@ -157,7 +157,7 @@ const NewPost = () => {
                                 }
 
                                 <Pressable style={styles.closeIcon} onPress={() => setFile(null)}>
-                                    <Icon name="delete" size={20} color="white" />
+                                    <icons name="delete" size={20} color="white" />
                                 </Pressable>
                             </View>
                         )
@@ -166,11 +166,11 @@ const NewPost = () => {
                         <Text style={styles.addImageText}>Add to your post</Text>
                         <View style={styles.mediaIcons}>
                             <TouchableOpacity onPress={() => onPick(true)}>
-                                <Icon name="image" size={30} color={theme.colors.dark} />
+                                <icons name="image" size={30} color={theme.colors.dark} />
                             </TouchableOpacity>
                             
                             <TouchableOpacity onPress={() => onPick(false)}>
-                                <Icon name="video" size={30} color={theme.colors.dark} />
+                                <icons name="video" size={30} color={theme.colors.dark} />
                             </TouchableOpacity>
                         </View>
                     </View>
