@@ -15,6 +15,7 @@ import { updateUser } from '../../services/userService'
 import * as ImagePicker from 'expo-image-picker';
 
 
+// Editing profile
 const editProfile = () => {
 
     const {user: currentUser, setUserData} = useAuth();

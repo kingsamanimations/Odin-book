@@ -1,4 +1,4 @@
-import { StyleSheet, View, Text } from 'react-native'
+import { StyleSheet, View, Text, Alert, Image, Pressable, ScrollView, TouchableOpacity, View } from 'react-native'
 import react from 'react'
 import ScreenWrapper from '../../components/ScreenWrapper'
 import Header from '../../components/Header'
@@ -15,6 +15,7 @@ import Button from '../../components/Button'
 import {Video} from 'expo-av';
 import ( createOrUpdatePost ) from '../../services/postService'
 
+const post = useLocalSearchParams();
 
 // For posting media
 const NewPost = () => {
@@ -24,6 +25,16 @@ const NewPost = () => {
     const editorRef = useRef(null);
     const [loading, setLoading] = useState(false);
     const [file, setFile] = useState(file);
+
+    useEffect(() => {
+        if(post && post.id){
+            bodyRef.current = post.body;
+            setFile(post.file || null);
+            setTimeout(() => {
+                editorRef?.current?.setContentHTML(post.body);
+            }, 300);
+        }
+    }, [])
 
     const onPick = async(isImage) => {
 
@@ -87,11 +98,11 @@ const NewPost = () => {
             return;
         }
 
-        let data = [
+        let data = {
             file,
             body: bodyRef.current,
             userId; user?.id,
-        ]
+        }
 
         // Create post
         setLoading(true);
@@ -166,7 +177,7 @@ const NewPost = () => {
                 </ScrollView>
                 <Button 
                     buttonStyle={{height: hp(6.2)}}
-                    title="Post"
+                    title={post && post.id? "Update": "Post" }
                     loading={loading}
                     hasShadow={false}
                     onPress={onSubmit}

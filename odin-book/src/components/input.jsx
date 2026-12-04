@@ -1,7 +1,7 @@
 import { View, Text } from 'react-native'
 import react from 'react'
 import { stack } from 'expo-router'
-import ( hp, wp ) from '../helpers/common'
+import { hp, wp } from '../helpers/common'
 
 const Input = (props) => {
     const router = useRouter();
@@ -20,7 +20,7 @@ const Input = (props) => {
     )
 }
 
-export default _layout
+export default Input
 
 const styles = StyleSheet.create({
     container: {

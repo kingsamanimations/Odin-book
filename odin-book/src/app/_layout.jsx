@@ -5,7 +5,9 @@ import ( hp, wp ) from '../helpers/common'
 import { supabase } from '../lib/supabase'
 import { getUserData } from '../services/userService'
 
-export const _layout = ()=> {
+LogBox.ignoreLogs(['Warning: TNodeChildrenRenderer', 'Warning: MemoizedTNodeRenderer', 'Warning: TRenderEngineProvider'])
+
+const _layout = ()=> {
     return (
         <AuthProvider>
             <MainLayout />
@@ -45,7 +47,14 @@ const MainLayout = () => {
         <stack screenOptions={{
             headerShown: false
         }}
-        />
+        >
+            <Stack.Screen 
+                name="(main)/postDetails"
+                options={{
+                    presentation: 'modal'
+                }}
+            />
+        </stack>
     )
 }
 

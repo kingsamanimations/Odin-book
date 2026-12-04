@@ -17,6 +17,7 @@ export const getSupabaseFileUrl = filePath => {
     }
 }
 
+// Uploading a image/video file
 export const uploadFile = async (folderName, fileUri, isImage=true) => {
     try {
         let fileName = getFilePath(folderName, isImage);
@@ -43,6 +44,21 @@ export const uploadFile = async (folderName, fileUri, isImage=true) => {
         console.log('file upload error:', error);
         return {success: false, msg: 'Could not upload media'};
     }
+}
+
+// Downloading a file
+export const downloadFile = async (url) => {
+    try {
+        const {uri} = await FileSystem.downloadAsync(url, getLocalFilePath(url));
+        return uri;
+    } catch (error) {
+        return null;
+    }
+}
+
+export const getLocalFilePath = filePath => {
+    let fileName = filePath.split('/').pop();
+    return `${FileSystem.documentDirectory}${fileName}`;
 }
 
 export const getFilePath = (folderName, isImage) => {

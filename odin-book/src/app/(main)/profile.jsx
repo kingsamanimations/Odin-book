@@ -1,8 +1,11 @@
 import { StyleSheet, View, Text } from 'react-native'
 import React from 'react'
 import { useRouter } from 'expo-router'
+import { useAuth } from '../../contexts/AuthContext'
+import Header from '../components/Header'
+import icons from '../assets/icons'
 import ScreenWrapper from '../components/ScreenWrapper';
-import ( hp, wp ) from '../helpers/common'
+import { hp, wp } from '../helpers/common'
 import { theme } from '../constants/theme'
 import { supabase } from "../../lib/supabase"
 import Avatar from '../../components/Avatar'
@@ -19,6 +22,20 @@ const Profile = () => {
         const {error} = await supbase.auth.signOut();
         if(error) {
             Alert.alert('Logout', "Error signing out!")
+        }
+    }
+
+    const getPosts = async () => {
+        // Call the api here
+
+        if(!hasMore) return null;
+        limit = limit + 10;
+
+        console.log('fetching post: ', limit);
+        let res = await fetchPosts(limit, user.id);
+        if (res.success) {
+            if(posts.length==res.data.length) setHasMore(false);
+            setPosts(res.data);
         }
     }
     const handleLogout = asynce () => {
@@ -38,7 +55,31 @@ const Profile = () => {
     }
     return (
         <ScreenWrapper bg="white">
-            <UserHeader user={user} router={router} handleLogout={handleLogout} />
+            <FlatList 
+                data={posts}
+                ListHeaderComponent={<UserHeader user={user} router={router} handleLogout={handleLogout} />}
+                ListHeaserComponentStyle={{marginBottom: 30}}
+                howsVerticalScrollIndicator={false}
+                contentContainerStyle={styles.listStyle}
+                keyExtractor={item => item.id.toString()}
+                renderItem={
+                    ({item}) => <PostCard item={item} currentUser={user} router={router} />
+                }
+                onEndReached={()=> {
+                    getPosts();
+                }}
+                onEndReachedThreshold={0}
+                listFooterComponent={hasMore? (
+                    <View style={{marginVertical: posts.length==0?  100: 30}}>
+                        <Loading />
+                    </View>
+                ): (
+                    <View style={{marginVertical: 30}}>
+                        <Text style={styles.noPosts}>No more posts</Text>
+                    </View>
+                )}
+            />
+            
         </ScreenWrapper>
     )
 }
