@@ -1,4 +1,4 @@
-import { ActivityIndicator, StyleSheet, View, Text, Alert, Image, Pressable, ScrollView, TouchableOpacity, View } from 'react-native'
+import { ActivityIndicator, StyleSheet, View, Text, Alert, Image, Pressable, ScrollView, TouchableOpacity} from 'react-native'
 import React from 'react'
 import { useRouter } from 'expo-router'
 import ScreenWrapper from '../components/ScreenWrapper';
@@ -6,7 +6,6 @@ import { hp, wp } from '../helpers/common'
 import { theme } from '../../constants/theme'
 import Icon from '../../assets/icons'
 import icons from '../../assets/Home'
-import { useRouter } from 'expo-router'
 import Avatar from '../../components/Avatar'
 import { useAuth } from '../../contexts/AuthContext'
 import { getUserImageSrc } from '../../services/imageService'
@@ -21,8 +20,6 @@ const editProfile = () => {
     const {user: currentUser, setUserData} = useAuth();
     const [loading, setLoading] = useState(false);
     const router = useRouter();
-
-    const {user} = useAuth();
 
     const [user, setUser] = useState({
         name: '',
@@ -60,7 +57,7 @@ const editProfile = () => {
     }
 
     const onSubmit  = async () => {
-        let userData = {..user};
+        let userData = {...user};
         let { name, phoneNumber, address, image, bio} = userData;
         
         if(!name || !phoneNumber || !address || !bio || !image) {
@@ -98,36 +95,36 @@ const editProfile = () => {
                         <View style={styles.avatarContainer}>
                             <Image source={imageSource} style={styles.avatar} />
                             <Pressable style={styles.cameraIcon} onPress={onPickImage}>
-                                <Icon name="camera" size={20} strokeWidth={2.5} />
+                                <icons name="camera" size={20} strokeWidth={2.5} />
                             </Pressable>
                         </View>
                         <Text style={{fontSize: hp(1,5), color: theme.colors.text}}>
                             Please fill your profile details
                         </Text>
                         <Input
-                            icon={<Icon name="user" /> }
+                            icon={<icons name="user" /> }
                             placeholder='Enter your name'
                             value={user.name}
-                            onChangeText={value => setUser({..user, name: value})} 
+                            onChangeText={value => setUser({...user, name: value})} 
                         />
                         <Input
-                            icon={<Icon name="call" /> }
+                            icon={<icons name="call" /> }
                             placeholder='Enter your phone Number'
                             value={user.name}
-                            onChangeText={value => setUser({..user, phoneNumber: value})} 
+                            onChangeText={value => setUser({...user, phoneNumber: value})} 
                         />
                         <Input
-                            icon={<Icon name="location" /> }
+                            icon={<icons name="location" /> }
                             placeholder='Enter your address'
                             value={user.name}
-                            onChangeText={value => setUser({..user, location: value})} 
+                            onChangeText={value => setUser({...user, location: value})} 
                         />
                         <Input
                             placeholder='Enter your bio'
                             value={user.name}
                             multiline={true}
                             containerStyle={styles.bio}
-                            onChangeText={value => setUser({..user, bio: value})} 
+                            onChangeText={value => setUser({...user, bio: value})} 
                         />
 
                         <Button title="Update" loading={loading} onPress={onSubmit} />

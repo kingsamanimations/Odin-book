@@ -1,4 +1,4 @@
-import { ActivityIndicator, StyleSheet, Stack, Screen, AuthProvider, MainLayout, View, Text, Alert, Image, Pressable, ScrollView, TouchableOpacity, View } from 'react-native'
+import { ActivityIndicator, StyleSheet, Stack, Screen, AuthProvider, MainLayout, View, Text, Alert, Image, Pressable, ScrollView, TouchableOpacity} from 'react-native'
 import react from 'react'
 import { stack } from 'expo-router'
 import { hp, wp } from '../helpers/common'

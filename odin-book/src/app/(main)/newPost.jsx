@@ -1,4 +1,4 @@
-import { ActivityIndicator, StyleSheet, View, Text, Alert, Image, Pressable, ScrollView, TouchableOpacity, View } from 'react-native'
+import { ActivityIndicator, StyleSheet, View, Text, Alert, Image, Pressable, ScrollView, TouchableOpacity } from 'react-native'
 import react from 'react'
 import ScreenWrapper from '../../components/ScreenWrapper'
 import Header from '../../components/Header'
@@ -101,7 +101,7 @@ const NewPost = () => {
         let data = {
             file,
             body: bodyRef.current,
-            userId; user?.id,
+            userId; user?.id
         }
 
         // Create post

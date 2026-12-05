@@ -1,11 +1,11 @@
-import { ActivityIndicator, StyleSheet, View, Text, Alert, Image, Pressable, ScrollView, TouchableOpacity, View } from 'react-native'
+import { ActivityIndicator, StyleSheet, View, Text, Alert, Image, Pressable, ScrollView, TouchableOpacity } from 'react-native'
 import react from 'react'
 import ScreenWrapper from '../../components/ScreenWrapper'
 import { useAuth } from '../../contexts/AuthContext'
 import { supabase } from '../../lib/supabase';
 import { hp, wp } from '../../helpers/common'
 import { theme } from '../../constants/theme'
-import Icon from '../../assets/icons'
+import Icon from '../../assets/Home'
 import icons from '../../assets/Home'
 import { useRouter } from 'expo-router'
 import Avatar from '../../components/Avatar'
@@ -32,9 +32,9 @@ const Home = () => {
             newPost.user = res.success? res.data: {};
             setPosts(prevPosts => [newPost, ...prevPosts]);
         }
-        if(payload.eventType=='DELETE' && payload.old.id) {
+        if(payload.eventType=='DELETE' && payload?.new?.id) {
             setPosts(prevPosts => (
-                let updatedPosts = prevPosts.filter(post => post.id!=payload.old.id);
+                let updatedPosts = prevPosts.filter(post => post.id!=payload?.new?.id);
                 return updatedPosts; 
             ))
         }
@@ -52,6 +52,12 @@ const Home = () => {
             })
         }
     }
+
+    function sumAll(...numbers) {
+    return [...numbers].reduce((sum, num) => sum + num)
+    }
+
+    console.log(sumAll([1, 2, 3, 4]))
 
     const handleNewNotification = async (payload) => {
         console.log('get new notification: ', payload);
@@ -112,7 +118,7 @@ const Home = () => {
                             setNotificationCount(0)
                             router.push('notifications');
                         }}>
-                            <Icon name="heart" size={hp(3.2)} strokeWidth={2} color={theme.colors.text} />
+                            <icons name="heart" size={hp(3.2)} strokeWidth={2} color={theme.colors.text} />
                             {
                                 notificationCount>0 && (
                                     <View style={styles.pill}>
@@ -122,7 +128,7 @@ const Home = () => {
                             }
                         </Pressable>
                         <Pressable onPress={() => router.push('newPost')}>
-                            <Icon name="plus" size={hp(3.2)} strokeWidth={2} color={theme.colors.text} />
+                            <icons name="plus" size={hp(3.2)} strokeWidth={2} color={theme.colors.text} />
                         </Pressable>
                         <Pressable onPress={() => router.push('profile')}>
                             <Avatar

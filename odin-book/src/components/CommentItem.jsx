@@ -1,4 +1,4 @@
-import { ActivityIndicator, StyleSheet, View, Text, Alert, Image, Pressable, ScrollView, TouchableOpacity, View } from 'react-native'
+import { ActivityIndicator, StyleSheet, View, Text, Alert, Image, Pressable, ScrollView, TouchableOpacity } from 'react-native'
 import react from 'react'
 import {theme} from '../constants/theme'
 import {hp } from '../helpers/common'
